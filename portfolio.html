@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vemula Raghavender Goud — Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Source+Sans+3:wght@300;400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --navy:#0d2240;
+  --navy2:#1a3a5c;
+  --navy3:#1e4976;
+  --navy-light:#2e6da4;
+  --navy-pale:#dce8f5;
+  --navy-soft:#eef4fb;
+  --gold:#b8902a;
+  --gold-light:#f0d98a;
+  --white:#ffffff;
+  --off:#f7f8fa;
+  --gray-100:#f0f2f5;
+  --gray-200:#e2e6eb;
+  --gray-400:#9aa3ae;
+  --gray-600:#5a6472;
+  --gray-800:#2c3340;
+  --text:#1a1f28;
+}
+body{
+  background:var(--white);
+  color:var(--text);
+  font-family:'Source Sans 3',sans-serif;
+  font-weight:400;
+  line-height:1.65;
+  font-size:15px;
+}
+
+/* ── TOPBAR ─────────────────────────────── */
+.topbar{
+  background:var(--navy);
+  padding:0.45rem 0;
+  text-align:center;
+  font-size:0.72rem;
+  letter-spacing:0.12em;
+  color:var(--gold-light);
+  font-family:'Source Code Pro',monospace;
+}
+
+/* ── NAV ─────────────────────────────────── */
+nav{
+  background:var(--navy);
+  border-bottom:3px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 12px rgba(13,34,64,0.25);
+}
+.nav-inner{
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 2.5rem;
+  display:flex;
+  align-items:stretch;
+  justify-content:space-between;
+  height:64px;
+}
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+  text-decoration:none;
+}
+.nav-logo-mark{
+  width:34px;height:34px;
+  background:var(--gold);
+  color:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;
+  font-size:1rem;
+  font-weight:600;
+  flex-shrink:0;
+}
+.nav-logo-text{
+  font-family:'Source Sans 3',sans-serif;
+  font-weight:600;
+  font-size:0.9rem;
+  color:var(--white);
+  letter-spacing:0.02em;
+}
+.nav-logo-sub{
+  font-size:0.7rem;
+  color:rgba(255,255,255,0.45);
+  font-weight:400;
+  display:block;
+  line-height:1.2;
+}
+.nav-links{
+  list-style:none;
+  display:flex;
+  height:100%;
+  gap:0.25rem;
+  align-items:center;
+  padding-right:0.25rem;
+}
+.nav-links a{
+  display:flex;
+  align-items:center;
+  padding:0.5rem 1.1rem;
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.65);
+  text-decoration:none;
+  border:1px solid transparent;
+  transition:color 0.15s, border-color 0.15s, background 0.15s;
+  font-family:'Source Code Pro',monospace;
+}
+.nav-links a:hover{
+  color:var(--white);
+  border-color:rgba(255,255,255,0.25);
+  background:rgba(255,255,255,0.07);
+}
+.nav-links li:last-child a{
+  background:var(--gold);
+  color:var(--navy);
+  border-color:var(--gold);
+  font-weight:700;
+}
+.nav-links li:last-child a:hover{
+  background:var(--gold-light);
+  border-color:var(--gold-light);
+}
+
+/* ── HERO ───────────────────────────────── */
+.hero{
+  background:var(--navy);
+  padding:0;
+}
+.hero-inner{
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 2.5rem;
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:0;
+  align-items:stretch;
+  min-height:420px;
+}
+.hero-left{
+  padding:4.5rem 3.5rem 4.5rem 0;
+  border-right:1px solid rgba(255,255,255,0.1);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hero-right{
+  background:var(--navy2);
+  padding:0;
+  display:flex;
+  flex-direction:column;
+}
+.hero-eyebrow{
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+  font-family:'Source Code Pro',monospace;
+  font-size:0.68rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-bottom:1.25rem;
+}
+.hero-eyebrow::before{content:'';width:2rem;height:1px;background:var(--gold);}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:clamp(2rem,3.8vw,3rem);
+  line-height:1.15;
+  color:var(--white);
+  margin-bottom:0.75rem;
+  letter-spacing:-0.01em;
+}
+.hero-role{
+  font-size:0.88rem;
+  color:rgba(255,255,255,0.5);
+  margin-bottom:1.5rem;
+  font-weight:400;
+  letter-spacing:0.02em;
+  border-left:2px solid var(--gold);
+  padding-left:0.75rem;
+}
+.hero-bio{
+  font-size:0.92rem;
+  color:#aabdcf;
+  line-height:1.85;
+  margin-bottom:2rem;
+  max-width:460px;
+}
+.hero-btns{display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:auto;}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.65rem 1.5rem;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:600;font-size:0.78rem;
+  letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:background 0.15s,transform 0.15s;
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-white-outline{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.65rem 1.5rem;
+  background:transparent;
+  color:var(--white);
+  font-weight:500;font-size:0.78rem;
+  letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;
+  border:1px solid rgba(255,255,255,0.3);
+  transition:border-color 0.15s,background 0.15s;
+}
+.btn-white-outline:hover{border-color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.07);}
+
+/* HERO CARD */
+.hero-card{
+  background:var(--white);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.hc-top{
+  background:var(--navy);
+  border-bottom:3px solid var(--gold);
+  padding:1.5rem 1.75rem 1.25rem;
+}
+.hc-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;
+  color:var(--white);
+  margin-bottom:0.2rem;
+}
+.hc-title{font-size:0.72rem;color:rgba(255,255,255,0.45);letter-spacing:0.04em;font-family:'Source Code Pro',monospace;text-transform:uppercase;}
+.hc-body{padding:0;flex:1;}
+.hc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.7rem 1.75rem;
+  border-bottom:1px solid var(--gray-200);
+  font-size:0.8rem;
+}
+.hc-row:last-child{border-bottom:none;}
+.hc-key{color:var(--gray-400);font-weight:600;letter-spacing:0.05em;font-size:0.68rem;text-transform:uppercase;font-family:'Source Code Pro',monospace;}
+.hc-val{color:var(--gray-800);text-align:right;font-size:0.8rem;}
+.hc-val.avail{color:var(--navy3);font-weight:600;}
+
+/* ── BREADCRUMB BAR ────────────────────── */
+.bc-bar{
+  background:var(--gray-100);
+  border-bottom:1px solid var(--gray-200);
+  padding:0.55rem 0;
+}
+.bc-inner{
+  max-width:1080px;margin:0 auto;padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.bc-left{
+  font-size:0.72rem;color:var(--gray-600);
+  display:flex;align-items:center;gap:0.4rem;
+}
+.bc-left span{color:var(--navy);font-weight:600;}
+.bc-right{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.68rem;color:var(--gray-400);letter-spacing:0.05em;
+}
+
+/* ── LAYOUT ─────────────────────────────── */
+.page{max-width:1080px;margin:0 auto;padding:0 2.5rem;}
+
+/* ── SECTION ────────────────────────────── */
+.section{padding:4rem 0;border-bottom:1px solid var(--gray-200);}
+.section:last-child{border-bottom:none;}
+
+.section-header{
+  display:grid;
+  grid-template-columns:3px 1fr;
+  gap:1.25rem;
+  align-items:start;
+  margin-bottom:2.5rem;
+}
+.section-bar{background:var(--navy);border-radius:2px;width:3px;margin-top:0.3rem;}
+.section-head-content{}
+.section-label{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.3rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.75rem;font-weight:500;
+  color:var(--navy);letter-spacing:-0.01em;
+}
+
+/* ── SKILLS ─────────────────────────────── */
+.skills-table{width:100%;border-collapse:collapse;}
+.skills-table tr{border-bottom:1px solid var(--gray-200);}
+.skills-table tr:last-child{border-bottom:none;}
+.skills-table td{padding:1rem 0;vertical-align:top;}
+.skills-table td:first-child{
+  width:160px;
+  font-size:0.72rem;font-weight:600;
+  letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--navy);
+  padding-right:2rem;
+  padding-top:1.1rem;
+}
+.skill-chips{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.chip{
+  padding:0.3rem 0.75rem;
+  border:1px solid var(--navy-pale);
+  background:var(--navy-soft);
+  color:var(--navy2);
+  font-size:0.78rem;font-weight:500;
+  letter-spacing:0.01em;
+  transition:all 0.15s;
+}
+.chip:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+
+/* ── PROJECTS ───────────────────────────── */
+.project-card{
+  border:1px solid var(--gray-200);
+  margin-bottom:1.5rem;
+  transition:box-shadow 0.2s,border-color 0.2s;
+}
+.project-card:last-child{margin-bottom:0;}
+.project-card:hover{box-shadow:0 4px 24px rgba(13,34,64,0.1);border-color:var(--navy-pale);}
+.project-card-header{
+  background:var(--navy);
+  padding:1.25rem 1.75rem;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+}
+.pc-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;font-weight:500;
+  color:var(--white);margin-bottom:0.2rem;
+}
+.pc-sub{font-size:0.8rem;color:#aabdcf;letter-spacing:0.01em;}
+.pc-badge{
+  padding:0.25rem 0.75rem;
+  background:var(--gold);
+  color:var(--navy);
+  font-size:0.68rem;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  white-space:nowrap;flex-shrink:0;margin-top:0.15rem;
+}
+.project-card-body{padding:1.5rem 1.75rem;}
+.pc-date{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.68rem;color:var(--gray-400);
+  letter-spacing:0.07em;margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.pc-date::before{content:'';width:1rem;height:1px;background:var(--gray-400);}
+.pc-points{list-style:none;margin-bottom:1.25rem;}
+.pc-points li{
+  display:flex;gap:0.75rem;align-items:flex-start;
+  padding:0.35rem 0;
+  border-bottom:1px dashed var(--gray-200);
+  font-size:0.875rem;color:var(--gray-800);
+  line-height:1.7;
+}
+.pc-points li:last-child{border-bottom:none;}
+.pc-points li::before{
+  content:'▸';
+  color:var(--navy-light);
+  flex-shrink:0;font-size:0.7rem;margin-top:0.3rem;
+}
+.pc-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:1rem;border-top:1px solid var(--gray-200);
+  flex-wrap:wrap;gap:0.75rem;
+}
+.pc-stack{display:flex;flex-wrap:wrap;gap:0.35rem;}
+.pc-tag{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.65rem;letter-spacing:0.04em;
+  padding:0.2rem 0.55rem;
+  border:1px solid var(--gray-200);
+  color:var(--gray-600);
+  background:var(--gray-100);
+}
+.pc-link{
+  display:inline-flex;align-items:center;gap:0.35rem;
+  font-size:0.78rem;font-weight:600;
+  color:var(--navy);text-decoration:none;
+  letter-spacing:0.03em;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:0.05rem;
+  transition:color 0.15s;
+}
+.pc-link:hover{color:var(--navy3);}
+
+/* ── ACHIEVEMENT ────────────────────────── */
+.achievement{
+  background:var(--navy-soft);
+  border:1px solid var(--navy-pale);
+  border-left:4px solid var(--gold);
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:2rem;
+  align-items:center;
+  padding:1.75rem 2rem;
+  margin-top:2rem;
+}
+.ach-text{}
+.ach-label{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.5rem;
+}
+.ach-desc{font-size:0.92rem;color:var(--navy2);line-height:1.7;}
+.ach-metric{text-align:center;flex-shrink:0;}
+.ach-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.75rem;font-weight:600;
+  color:var(--navy);line-height:1;
+}
+.ach-unit{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray-600);margin-top:0.2rem;}
+
+/* ── EDUCATION ──────────────────────────── */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.edu-card{
+  border:1px solid var(--gray-200);
+  padding:1.5rem;
+  position:relative;
+  transition:box-shadow 0.2s;
+}
+.edu-card:hover{box-shadow:0 2px 16px rgba(13,34,64,0.08);}
+.edu-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:3px;background:var(--navy);
+}
+.edu-period{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.68rem;letter-spacing:0.07em;
+  color:var(--gray-400);margin-bottom:0.75rem;
+}
+.edu-degree{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:500;
+  color:var(--navy);margin-bottom:0.3rem;
+  line-height:1.35;
+}
+.edu-school{font-size:0.83rem;color:var(--gray-600);font-weight:500;}
+
+.lang-section{margin-top:2.5rem;}
+.lang-title{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--gray-600);margin-bottom:1rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.lang-title::after{content:'';flex:1;height:1px;background:var(--gray-200);}
+.lang-pills{display:flex;gap:0.75rem;flex-wrap:wrap;}
+.lang-pill{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.6rem 1rem;
+  border:1px solid var(--gray-200);
+  background:var(--off);
+}
+.lang-pill-name{font-weight:600;font-size:0.85rem;color:var(--navy);}
+.lang-pill-level{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.65rem;letter-spacing:0.06em;
+  color:var(--gray-400);padding-left:0.75rem;
+  border-left:1px solid var(--gray-200);
+}
+
+/* ── CONTACT ────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;}
+.contact-intro{
+  font-size:0.95rem;color:var(--gray-600);
+  line-height:1.85;margin-bottom:1.75rem;
+}
+.contact-list{display:flex;flex-direction:column;gap:0;}
+.c-item{
+  display:grid;grid-template-columns:80px 1fr;gap:1rem;
+  align-items:center;padding:0.8rem 0;
+  border-bottom:1px solid var(--gray-200);
+  text-decoration:none;transition:background 0.15s;
+}
+.c-item:last-child{border-bottom:none;}
+.c-key{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.65rem;letter-spacing:0.09em;text-transform:uppercase;
+  color:var(--gray-400);font-weight:500;
+}
+.c-val{font-size:0.875rem;color:var(--navy2);font-weight:500;transition:color 0.15s;}
+.c-item:hover .c-val{color:var(--navy);}
+
+.status-panel{border:1px solid var(--gray-200);}
+.sp-header{
+  background:var(--navy);
+  padding:0.9rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sp-header-title{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--white);
+}
+.sp-dot{
+  width:8px;height:8px;background:#4ade80;border-radius:50%;
+  box-shadow:0 0 6px rgba(74,222,128,0.7);
+}
+.sp-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.75rem 1.25rem;border-bottom:1px solid var(--gray-200);
+  font-size:0.83rem;
+}
+.sp-row:last-child{border-bottom:none;}
+.sp-k{color:var(--gray-600);}
+.sp-v{color:var(--gray-800);font-weight:500;text-align:right;}
+.sp-v.open{color:var(--navy3);}
+
+/* ── FOOTER ─────────────────────────────── */
+footer{background:var(--navy);padding:2rem 0;}
+.footer-inner{
+  max-width:1080px;margin:0 auto;padding:0 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-name{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--white);font-weight:400;
+}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{
+  font-size:0.75rem;color:#aabdcf;text-decoration:none;
+  letter-spacing:0.04em;transition:color 0.15s;
+}
+.footer-links a:hover{color:var(--gold-light);}
+.footer-copy{
+  font-family:'Source Code Pro',monospace;
+  font-size:0.65rem;color:#6a8099;letter-spacing:0.06em;
+  width:100%;text-align:center;border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:1.25rem;margin-top:0.5rem;
+}
+
+@media(max-width:760px){
+  .hero-inner{grid-template-columns:1fr;min-height:auto;}
+  .hero-left{padding:3rem 0;border-right:none;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .hero-right{border-top:3px solid var(--gold);}
+  .skills-table,.edu-grid,.contact-grid{display:block;}
+  .edu-card+.edu-card{margin-top:1.5rem;}
+  .skills-table td:first-child{width:auto;padding-right:0;padding-bottom:0.5rem;display:block;}
+  .project-card-header{flex-direction:column;}
+  .achievement{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">VEMULA RAGHAVENDER GOUD &nbsp;·&nbsp; FULL-STACK DEVELOPER &nbsp;·&nbsp; NIT PATNA &nbsp;·&nbsp; OPEN TO OPPORTUNITIES</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">VR</div>
+      <div>
+        <div class="nav-logo-text">Vemula Raghavender Goud</div>
+        <span class="nav-logo-sub">Full-Stack Developer · CSE, NIT Patna</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Computer Science Engineering · Class of 2028</div>
+      <h1>Vemula Raghavender Goud</h1>
+      <div class="hero-role">Full-Stack Developer &nbsp;·&nbsp; Django &amp; REST Architecture &nbsp;·&nbsp; Nagarkurnool, Telangana</div>
+      <p class="hero-bio">Detail-oriented software developer with hands-on experience building scalable full-stack applications. Focused on clean backend architecture, secure authentication, and real-world impact through technology.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-gold">View Projects</a>
+        <a href="https://www.linkedin.com/in/vemula-raghavender-goud-59b75029a" target="_blank" class="btn-white-outline">LinkedIn ↗</a>
+        <a href="https://github.com/raghavender-415" target="_blank" class="btn-white-outline">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-top">
+          <div class="hc-name">Raghavender Goud</div>
+          <div class="hc-title">B.Tech · Computer Science Engineering</div>
+        </div>
+        <div class="hc-body">
+          <div class="hc-row"><span class="hc-key">Status</span><span class="hc-val avail">● Open to Work</span></div>
+          <div class="hc-row"><span class="hc-key">Institution</span><span class="hc-val">NIT Patna</span></div>
+          <div class="hc-row"><span class="hc-key">Location</span><span class="hc-val">Nagarkurnool, TG</span></div>
+          <div class="hc-row"><span class="hc-key">Phone</span><span class="hc-val">+91 99896 45587</span></div>
+          <div class="hc-row"><span class="hc-key">Email</span><span class="hc-val" style="font-size:0.72rem">vraghav0415@email.com</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bc-bar">
+  <div class="bc-inner">
+    <div class="bc-left">Portfolio &rsaquo; <span>Vemula Raghavender Goud</span></div>
+    <div class="bc-right">Last updated · 2026</div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-head-content">
+        <div class="section-label">Technical Competencies</div>
+        <div class="section-title">Skills &amp; Technologies</div>
+      </div>
+    </div>
+    <table class="skills-table">
+      <tr>
+        <td>Backend</td>
+        <td><div class="skill-chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">REST APIs</span><span class="chip">JWT Auth</span><span class="chip">RBAC</span></div></td>
+      </tr>
+      <tr>
+        <td>Frontend</td>
+        <td><div class="skill-chips"><span class="chip">React</span><span class="chip">Redux Toolkit</span><span class="chip">JavaScript</span><span class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span><span class="chip">Responsive Web</span></div></td>
+      </tr>
+      <tr>
+        <td>Database &amp; Cloud</td>
+        <td><div class="skill-chips"><span class="chip">SQL</span><span class="chip">MongoDB</span><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Vercel</span><span class="chip">Netlify</span></div></td>
+      </tr>
+      <tr>
+        <td>Payments &amp; Tools</td>
+        <td><div class="skill-chips"><span class="chip">Stripe</span><span class="chip">Razorpay</span><span class="chip">Postman</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div></td>
+      </tr>
+      <tr>
+        <td>Data &amp; AI</td>
+        <td><div class="skill-chips"><span class="chip">Deep Learning</span><span class="chip">Pandas</span><span class="chip">Seaborn</span><span class="chip">Jupyter Notebook</span></div></td>
+      </tr>
+      <tr>
+        <td>Languages</td>
+        <td><div class="skill-chips"><span class="chip">C / C++</span><span class="chip">Java</span><span class="chip">Solidity</span><span class="chip">Blockchain</span><span class="chip">Ethereum</span><span class="chip">OOP</span><span class="chip">Data Structures</span></div></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-head-content">
+        <div class="section-label">Selected Work</div>
+        <div class="section-title">Projects</div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-header">
+        <div>
+          <div class="pc-title">Full-Stack E-Commerce Platform</div>
+          <div class="pc-sub">Multi-Vendor Scalable Online Shopping Solution</div>
+        </div>
+        <div class="pc-badge">Full-Stack</div>
+      </div>
+      <div class="project-card-body">
+        <div class="pc-date">February 2026 – March 2026</div>
+        <ul class="pc-points">
+          <li>Built a high-performance multi-vendor marketplace using Python and Django, implementing a modular REST architecture with SQL databases to support seamless buyer-seller interactions.</li>
+          <li>Engineered a dynamic product system with advanced search, category filtering, and real-time inventory tracking, improving navigation efficiency by 25%.</li>
+          <li>Integrated Stripe and Razorpay payment gateways for frictionless transactions and automated order tracking for both users and administrators.</li>
+          <li>Implemented robust JWT-based authentication and Role-Based Access Control (RBAC) to secure sensitive user data and all administrative functions.</li>
+        </ul>
+        <div class="pc-footer">
+          <div class="pc-stack">
+            <span class="pc-tag">Django</span><span class="pc-tag">Python</span><span class="pc-tag">SQL</span><span class="pc-tag">Stripe</span><span class="pc-tag">Razorpay</span><span class="pc-tag">JWT</span><span class="pc-tag">RBAC</span><span class="pc-tag">REST API</span>
+          </div>
+          <a href="https://github.com/raghavender-415/Ecommerce" target="_blank" class="pc-link">View on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-header">
+        <div>
+          <div class="pc-title">Job &amp; Networking Portal</div>
+          <div class="pc-sub">AI-Powered Full-Stack Job Platform</div>
+        </div>
+        <div class="pc-badge">AI-Powered</div>
+      </div>
+      <div class="project-card-body">
+        <div class="pc-date">January 2026</div>
+        <ul class="pc-points">
+          <li>Engineered a full-stack platform using Python (Django/Flask) with SQL, built on a modular REST architecture to support 100+ concurrent users reliably.</li>
+          <li>Developed an AI-driven recommendation engine using advanced backend logic, increasing job-to-candidate relevance by 35%.</li>
+          <li>Integrated secure JWT authentication with server-side performance optimisation, achieving sub-300ms response times under load.</li>
+          <li>Managed end-to-end deployment with a focus on scalable database structures and RESTful API integrity throughout the stack.</li>
+        </ul>
+        <div class="pc-footer">
+          <div class="pc-stack">
+            <span class="pc-tag">Django</span><span class="pc-tag">Flask</span><span class="pc-tag">Python</span><span class="pc-tag">SQL</span><span class="pc-tag">AI/ML</span><span class="pc-tag">JWT</span><span class="pc-tag">REST API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="achievement">
+      <div class="ach-text">
+        <div class="ach-label">Key Achievement</div>
+        <div class="ach-desc">Developed a custom e-commerce tool with fully integrated payment processing, streamlining the end-to-end checkout experience and measurably improving overall user flow efficiency.</div>
+      </div>
+      <div class="ach-metric">
+        <div class="ach-num">+20%</div>
+        <div class="ach-unit">User Flow Improvement</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-head-content">
+        <div class="section-label">Academic Background</div>
+        <div class="section-title">Education</div>
+      </div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-period">August 2023 – May 2028</div>
+        <div class="edu-degree">B.Tech in Computer Science Engineering</div>
+        <div class="edu-school">National Institute of Technology, Patna</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-period">June 2020 – May 2022</div>
+        <div class="edu-degree">Intermediate — Class XI &amp; XII</div>
+        <div class="edu-school">Sri Chaitanya Junior Kalasala, Hyderabad</div>
+      </div>
+    </div>
+
+    <div class="lang-section">
+      <div class="lang-title">Languages</div>
+      <div class="lang-pills">
+        <div class="lang-pill"><span class="lang-pill-name">Telugu</span><span class="lang-pill-level">Native</span></div>
+        <div class="lang-pill"><span class="lang-pill-name">English</span><span class="lang-pill-level">Fluent</span></div>
+        <div class="lang-pill"><span class="lang-pill-name">Hindi</span><span class="lang-pill-level">Fluent</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" style="padding-bottom:5rem;">
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div class="section-head-content">
+        <div class="section-label">Get In Touch</div>
+        <div class="section-title">Contact</div>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">I am currently seeking internships, freelance engagements, and collaborative projects. I am particularly interested in backend-heavy, product-focused roles. Feel free to reach out — I respond promptly.</p>
+        <div class="contact-list">
+          <a href="mailto:vraghav0415@email.com" class="c-item">
+            <span class="c-key">Email</span>
+            <span class="c-val">vraghav0415@email.com</span>
+          </a>
+          <a href="tel:+919989645587" class="c-item">
+            <span class="c-key">Phone</span>
+            <span class="c-val">+91 99896 45587</span>
+          </a>
+          <a href="https://www.linkedin.com/in/vemula-raghavender-goud-59b75029a" target="_blank" class="c-item">
+            <span class="c-key">LinkedIn</span>
+            <span class="c-val">vemula-raghavender-goud ↗</span>
+          </a>
+          <a href="https://github.com/raghavender-415" target="_blank" class="c-item">
+            <span class="c-key">GitHub</span>
+            <span class="c-val">raghavender-415 ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="status-panel">
+        <div class="sp-header">
+          <span class="sp-header-title">Current Status</span>
+          <div class="sp-dot"></div>
+        </div>
+        <div class="sp-row"><span class="sp-k">Availability</span><span class="sp-v open">Open to Opportunities</span></div>
+        <div class="sp-row"><span class="sp-k">Looking For</span><span class="sp-v">Internships · Freelance</span></div>
+        <div class="sp-row"><span class="sp-k">Preferred Stack</span><span class="sp-v">Django · Python · React</span></div>
+        <div class="sp-row"><span class="sp-k">Location</span><span class="sp-v">Nagarkurnool, Telangana</span></div>
+        <div class="sp-row"><span class="sp-k">Response Time</span><span class="sp-v">Within 24 Hours</span></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Vemula Raghavender Goud</div>
+    <div class="footer-links">
+      <a href="mailto:vraghav0415@email.com">vraghav0415@email.com</a>
+      <a href="https://github.com/raghavender-415" target="_blank">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/vemula-raghavender-goud-59b75029a" target="_blank">LinkedIn ↗</a>
+    </div>
+    <div class="footer-copy">© 2026 Vemula Raghavender Goud · All rights reserved</div>
+  </div>
+</footer>
+
+</body>
+</html>
